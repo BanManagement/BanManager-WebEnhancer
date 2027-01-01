@@ -18,6 +18,20 @@ and Velocity.
 | `:BanManagerWebEnhancerE2E` | `e2e/` |
 | `:fabric` | `fabric/` (versions 1.20.1, 1.21.1, 1.21.4, 1.21.11) |
 
+## Prerequisite: publish BanManager to Maven Local first
+
+Every module compiles against unpublished `me.confuser.banmanager:*:8.0.0-SNAPSHOT`
+artifacts (e.g. `BanManagerFabric-mc1.20.1`, `BanManagerCommon`), resolved from
+`mavenLocal()`. Build failures of the shape "could not resolve
+me.confuser.banmanager:…" mean no local copy exists. Check out a sibling
+BanManager clone and run `./gradlew publishToMavenLocal` there before building
+this repo — CI does exactly that (`.github/workflows/build.yml`), and also
+clears stale loom-cache copies afterwards:
+
+```bash
+find .gradle/loom-cache -path "*BanManager*" -exec rm -rf {} +
+```
+
 ## Commands
 
 ```bash
