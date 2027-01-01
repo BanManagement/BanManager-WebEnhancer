@@ -52,3 +52,11 @@ find .gradle/loom-cache -path "*BanManager*" -exec rm -rf {} +
 - JDK: CI builds on 17 and 21. The pinned Mockito 5.14.2 / JaCoCo 0.8.12
   cannot handle Java 25 classes (mock instrumentation fails, coverage agent
   throws) — run tests on Java 21 or lower, or bump those pins for JDK 25.
+
+## Commits and PR titles
+
+Conventional-commit style, lowercase after the colon — e.g. `chore:
+modernise build and tests for Java 17 baseline`. PR titles use the same
+style (not sentence case); a single-commit PR keeps its commit's title.
+Commit messages reference the PR or issue number in parentheses when one
+exists (`(#42)`).
